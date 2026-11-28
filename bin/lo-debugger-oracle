@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# lo-debugger-oracle — stock gdb driven to speak the CS 378H P4 command set and transcript grammar.
+#
+#   lo-debugger-oracle --batch <script> <binary> [args...]   batch mode: transcript on stdout
+#   lo-debugger-oracle <binary> [args...]                    interactive gdb with the LO commands loaded
+#
+# Batch mode exit status: 0 when every command ran; 1 when a command failed (the transcript up to
+# that point is still printed, gdb's own output and the error are on stderr); 2 on usage errors.
+# The debuggee inherits this process's stdin; its stdout is sent to /dev/null so that only the
+# transcript reaches fd 1.
+set -u
+here=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+oracle="$here/oracle/lo_oracle.py"
+
+usage() { echo "usage: lo-debugger-oracle --batch <script> <binary> [args...] | lo-debugger-oracle <binary> [args...]" >&2; exit 2; }
+command -v gdb >/dev/null 2>&1 || { echo "lo-debugger-oracle: gdb not found on PATH" >&2; exit 2; }
+
+if [ "${1:-}" = "--batch" ]; then
+    [ $# -ge 3 ] || usage
+    script=$2; binary=$3; shift 3
+    [ -r "$script" ] || { echo "lo-debugger-oracle: cannot read script $script" >&2; exit 2; }
+    [ -x "$binary" ] || { echo "lo-debugger-oracle: $binary is not an executable file" >&2; exit 2; }
+    gdblog=$(mktemp "${TMPDIR:-/tmp}/lo-oracle.XXXXXX") || exit 2
+    # fd 3 = the caller's stdout: the transcript. gdb's own stdout and stderr go to the log.
+    exec 3>&1
+    LO_ORACLE_SCRIPT=$script LO_ORACLE_OUT_FD=3 \
+        gdb -batch -nx -q \
+            -iex 'set pagination off' -iex 'set confirm off' -iex 'set width 0' \
+            -iex 'set print address off' -iex 'set startup-with-shell on' \
+            -ex "source $oracle" -ex 'lo-batch' \
+            --args "$binary" "$@" >"$gdblog" 2>&1
+    status=$?
+    exec 3>&-
+    if [ $status -ne 0 ]; then
+        echo "lo-debugger-oracle: batch finished with status $status; gdb log follows" >&2
+        grep -v 'Error disabling address space randomization' "$gdblog" >&2
+    fi
+    rm -f "$gdblog"
+    exit $status
+fi
+
+[ $# -ge 1 ] || usage
+exec gdb -nx -q -iex 'set pagination off' -iex 'set confirm off' -ex "source $oracle" --args "$@"

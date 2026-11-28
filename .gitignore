@@ -1,0 +1,6 @@
+*.out
+*.err
+*.g.bin
+*.g.o
+*.g.s
+__pycache__/
