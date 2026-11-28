@@ -23,6 +23,7 @@ Python that choose where to stop and how to print.
 ```sh
 bin/lo-debugger-oracle --batch <script> <binary>      # transcript on stdout
 bin/lo-debugger-oracle <binary>                        # interactive gdb with `lo-print <expr>` loaded
+bash bin/lo-debugger-oracle --batch <script> <binary> # same, for a copy that lost its executable bit
 ```
 
 Batch mode reads the command script line by line (blank lines and `#` comments are skipped),
