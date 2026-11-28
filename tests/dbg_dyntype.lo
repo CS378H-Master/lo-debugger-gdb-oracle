@@ -1,0 +1,40 @@
+// good test case
+// a base-typed local holding a derived object: dynamic class, inherited fields, dispatch
+// main method return value: 24
+
+class Shape(int sides;) [
+    Shape(int s) {
+        sides = s;
+    }
+] {
+    int area() {
+        return 0;
+    }
+    int describe() {
+        int a;
+        a = this.area();
+        return (a + sides);
+    }
+}
+
+class Square extends Shape(int side;) [
+    Square(int len) {
+        super(4);
+        side = len;
+    }
+] {
+    int area() {
+        return (side * side);
+    }
+}
+
+class Main() {
+    int main() {
+        Shape s;
+        int d;
+        s = new Square(5);
+        d = 0;
+        d = s.describe();
+        return (d - 5);
+    }
+}

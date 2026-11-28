@@ -1,0 +1,20 @@
+// good test case
+// locals watched inside a loop, deleted before the frame returns
+// main method return value: 9
+
+class Main() {
+    int main() {
+        int i;
+        int acc;
+        bool done;
+        i = 0;
+        acc = 0;
+        done = false;
+        while ((i < 3)) {
+            acc = (acc + 3);
+            i = (i + 1);
+        }
+        done = true;
+        return acc;
+    }
+}

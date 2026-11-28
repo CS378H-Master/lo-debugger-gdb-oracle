@@ -1,0 +1,12 @@
+break main
+run
+step
+step
+step
+print b
+step
+step
+next
+next
+print result
+continue

@@ -1,0 +1,10 @@
+break dbg_nested_null.lo:28
+run
+print a
+print b
+print a.next
+print a.prev
+print a.label
+print a.n
+info locals
+continue

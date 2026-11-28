@@ -1,0 +1,7 @@
+break dbg_bool_int.lo:17
+run
+info locals
+print neg
+print big
+print (pos + neg)
+continue

@@ -1,0 +1,11 @@
+Breakpoint 1 at dbg_set_var.lo:28 (main)
+Hit breakpoint 1: dbg_set_var.lo:28
+k = 6
+k = 1
+Stopped: dbg_set_var.lo:12
+this = Counter@<heap> (count = 100)
+Stopped: dbg_set_var.lo:13
+Stopped: dbg_set_var.lo:14
+before = 100
+this.count = 101
+Debuggee exited with code 101

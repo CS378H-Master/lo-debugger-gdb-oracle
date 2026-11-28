@@ -1,0 +1,9 @@
+Breakpoint 1 at test_2_super_method_basic.lo:23 (compute_age)
+Hit breakpoint 1: test_2_super_method_basic.lo:23
+Stopped: test_2_super_method_basic.lo:16
+#0  compute_age () at test_2_super_method_basic.lo:16
+#1  compute_age () at test_2_super_method_basic.lo:23
+#2  main () at test_2_super_method_basic.lo:9
+this = Dog@<heap> (age = 5)
+this.age = 5
+Debuggee exited with code 35

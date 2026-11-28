@@ -1,0 +1,12 @@
+break dbg_dyntype.lo:37
+run
+print s
+step
+step
+backtrace
+info locals
+print this
+print this.side
+next
+print a
+continue

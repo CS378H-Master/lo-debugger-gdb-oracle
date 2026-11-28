@@ -1,0 +1,31 @@
+// good test case
+// set var on a local and on a field changes the program's result
+// main method return value: 10
+
+class Counter(int count;) [
+    Counter(int start) {
+        count = start;
+    }
+] {
+    int add(int k) {
+        int before;
+        before = count;
+        count = (count + k);
+        return before;
+    }
+    int value() {
+        return count;
+    }
+}
+
+class Main() {
+    int main() {
+        Counter c;
+        int k;
+        int old;
+        c = new Counter(4);
+        k = 6;
+        old = c.add(k);
+        return c.value();
+    }
+}

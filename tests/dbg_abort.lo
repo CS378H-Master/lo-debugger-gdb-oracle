@@ -1,0 +1,26 @@
+// runtime abort test case
+// method dispatch on a null receiver aborts with exit code 102
+// expected exit code: 102
+// expected stderr substring: lo_abort_null_receiver: cannot dispatch size
+
+class Bag(int items;) [
+    Bag(int n) {
+        items = n;
+    }
+] {
+    int size() {
+        return items;
+    }
+}
+
+class Main() {
+    int main() {
+        Bag full;
+        Bag empty;
+        int n;
+        full = new Bag(2);
+        empty = null;
+        n = full.size();
+        return (n + empty.size());
+    }
+}

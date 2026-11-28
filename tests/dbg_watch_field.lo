@@ -1,0 +1,33 @@
+// good test case
+// a field written by a method called from a loop, watched
+// main method return value: 6
+
+class Tally(int total;) [
+    Tally() {
+        total = 0;
+    }
+] {
+    int add(int k) {
+        total = (total + k);
+        return total;
+    }
+    int get() {
+        return total;
+    }
+}
+
+class Main() {
+    int main() {
+        Tally t;
+        int i;
+        int r;
+        t = new Tally();
+        i = 1;
+        r = 0;
+        while ((i < 4)) {
+            r = t.add(i);
+            i = (i + 1);
+        }
+        return t.get();
+    }
+}

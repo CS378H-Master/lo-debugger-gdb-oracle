@@ -1,0 +1,13 @@
+break dbg_set_var.lo:28
+run
+print k
+set var k = 1
+print k
+step
+set var this.count = 100
+print this
+next
+next
+print before
+print this.count
+continue

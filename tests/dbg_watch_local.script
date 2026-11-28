@@ -1,0 +1,10 @@
+break dbg_watch_local.lo:12
+run
+watch acc
+watch done
+continue
+continue
+delete 2
+continue
+delete 3
+continue

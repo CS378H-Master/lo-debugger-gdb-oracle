@@ -1,0 +1,35 @@
+// good test case
+// a method with int, bool, object and String parameters in a backtrace
+// main method return value: 6
+
+class Point(int x, y;) [
+    Point(int a, int b) {
+        x = a;
+        y = b;
+    }
+] {
+    int sum() {
+        return (x + y);
+    }
+}
+
+class Main() {
+    int combine(int n, bool flag, Point p, String s) {
+        int base;
+        base = 0;
+        base = p.sum();
+        if (flag) {
+            return (base + n);
+        } else {
+            return base;
+        }
+    }
+    int main() {
+        Point p;
+        int r;
+        p = new Point(1, 2);
+        r = 0;
+        r = this.combine(3, true, p, "tag");
+        return r;
+    }
+}

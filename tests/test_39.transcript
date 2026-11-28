@@ -1,0 +1,9 @@
+Breakpoint 1 at test_39.lo:11 (main)
+Hit breakpoint 1: test_39.lo:11
+a = Integer@<heap> (val = 12)
+b = Integer@<heap> (val = -3)
+c = null
+Stopped: test_39.lo:12
+c = Integer@<heap> (val = 12)
+c.val = 12
+Debuggee exited with code 12

@@ -1,0 +1,10 @@
+break Square
+run
+next
+next
+info locals
+print square
+print x
+print this
+backtrace
+continue

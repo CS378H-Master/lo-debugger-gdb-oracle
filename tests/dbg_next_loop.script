@@ -1,0 +1,13 @@
+break main
+run
+next
+next
+next
+next
+next
+print i
+print total
+next
+next
+next
+continue

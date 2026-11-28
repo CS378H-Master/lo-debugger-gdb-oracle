@@ -1,0 +1,14 @@
+Breakpoint 1 at dbg_strings.lo:13 (greet)
+Breakpoint 2 at dbg_strings.lo:27 (main)
+Hit breakpoint 1: dbg_strings.lo:13
+message = "hi, bob"
+name = "bob"
+this = Greeter@<heap> (prefix = "hi, ")
+#0  greet (name=<heap>) at dbg_strings.lo:13
+#1  main () at dbg_strings.lo:25
+Hit breakpoint 2: dbg_strings.lo:27
+g = Greeter@<heap> (prefix = "hi, ")
+hello = "hi, bob"
+rev = "bob ,ih"
+n = 7
+Debuggee exited with code 7

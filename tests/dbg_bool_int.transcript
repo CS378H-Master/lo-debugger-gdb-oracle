@@ -1,0 +1,11 @@
+Breakpoint 1 at dbg_bool_int.lo:17 (main)
+Hit breakpoint 1: dbg_bool_int.lo:17
+zero = 0
+big = true
+neg = -3
+small = false
+pos = 7
+neg = -3
+big = true
+(pos + neg) = 4
+Debuggee exited with code 4

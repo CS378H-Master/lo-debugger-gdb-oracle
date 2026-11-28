@@ -1,0 +1,25 @@
+// good test case
+// reading memory with x/1dw and typed casts
+// main method return value: 30
+
+class Pair(int first, second;) [
+    Pair(int a, int b) {
+        first = a;
+        second = b;
+    }
+] {
+    int sum() {
+        return (first + second);
+    }
+}
+
+class Main() {
+    int main() {
+        Pair p;
+        int s;
+        p = new Pair(10, 20);
+        s = 0;
+        s = p.sum();
+        return s;
+    }
+}

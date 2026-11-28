@@ -1,0 +1,4 @@
+Breakpoint 1 at test_3_hello_world.lo:8 (main)
+Hit breakpoint 1: test_3_hello_world.lo:8
+Stopped: test_3_hello_world.lo:9
+Debuggee exited with code 0

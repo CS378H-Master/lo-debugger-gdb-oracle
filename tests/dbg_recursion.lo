@@ -1,0 +1,27 @@
+// good test case
+// recursion with two parameters, for backtraces through six frames
+// main method return value: 15
+
+class Summer() {
+    int sum_to(int n, int acc) {
+        int rest;
+        rest = 0;
+        if ((n = 0)) {
+            return acc;
+        } else {
+            rest = this.sum_to((n - 1), (acc + n));
+            return rest;
+        }
+    }
+}
+
+class Main() {
+    int main() {
+        Summer s;
+        int total;
+        s = new Summer();
+        total = 0;
+        total = s.sum_to(5, 0);
+        return total;
+    }
+}

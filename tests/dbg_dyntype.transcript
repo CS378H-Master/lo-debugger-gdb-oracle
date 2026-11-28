@@ -1,0 +1,14 @@
+Breakpoint 1 at dbg_dyntype.lo:37 (main)
+Hit breakpoint 1: dbg_dyntype.lo:37
+s = Square@<heap> (sides = 4, side = 5)
+Stopped: dbg_dyntype.lo:15
+Stopped: dbg_dyntype.lo:27
+#0  area () at dbg_dyntype.lo:27
+#1  describe () at dbg_dyntype.lo:15
+#2  main () at dbg_dyntype.lo:37
+No locals.
+this = Square@<heap> (sides = 4, side = 5)
+this.side = 5
+Stopped: dbg_dyntype.lo:16
+a = 25
+Debuggee exited with code 24

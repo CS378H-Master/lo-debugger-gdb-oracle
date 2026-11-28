@@ -1,0 +1,6 @@
+break test_9_null_field_default.lo:17
+run
+print h
+next
+print n
+continue

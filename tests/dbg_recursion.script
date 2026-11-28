@@ -1,0 +1,14 @@
+break sum_to
+run
+backtrace
+continue
+continue
+continue
+continue
+continue
+backtrace
+info locals
+print n
+print acc
+delete 1
+continue

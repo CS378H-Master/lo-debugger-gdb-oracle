@@ -1,0 +1,7 @@
+break test_39.lo:11
+run
+info locals
+next
+print c
+print c.val
+continue

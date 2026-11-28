@@ -1,0 +1,12 @@
+Breakpoint 1 at dbg_nested_null.lo:28 (main)
+Hit breakpoint 1: dbg_nested_null.lo:28
+a = Node@<heap> (next = Node@<heap>, prev = null, label = "a", n = 3)
+b = Node@<heap> (next = null, prev = null, label = "b", n = 4)
+a.next = Node@<heap> (next = null, prev = null, label = "b", n = 4)
+a.prev = null
+a.label = "a"
+a.n = 3
+a = Node@<heap> (next = Node@<heap>, prev = null, label = "a", n = 3)
+b = Node@<heap> (next = null, prev = null, label = "b", n = 4)
+r = 1
+Debuggee exited with code 3

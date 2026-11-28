@@ -1,0 +1,20 @@
+Breakpoint 1 at dbg_recursion.lo:8 (sum_to)
+Hit breakpoint 1: dbg_recursion.lo:8
+#0  sum_to (n=5, acc=0) at dbg_recursion.lo:8
+#1  main () at dbg_recursion.lo:24
+Hit breakpoint 1: dbg_recursion.lo:8
+Hit breakpoint 1: dbg_recursion.lo:8
+Hit breakpoint 1: dbg_recursion.lo:8
+Hit breakpoint 1: dbg_recursion.lo:8
+Hit breakpoint 1: dbg_recursion.lo:8
+#0  sum_to (n=0, acc=15) at dbg_recursion.lo:8
+#1  sum_to (n=1, acc=14) at dbg_recursion.lo:12
+#2  sum_to (n=2, acc=12) at dbg_recursion.lo:12
+#3  sum_to (n=3, acc=9) at dbg_recursion.lo:12
+#4  sum_to (n=4, acc=5) at dbg_recursion.lo:12
+#5  sum_to (n=5, acc=0) at dbg_recursion.lo:12
+#6  main () at dbg_recursion.lo:24
+rest = 0
+n = 0
+acc = 15
+Debuggee exited with code 15

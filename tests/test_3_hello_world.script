@@ -1,0 +1,4 @@
+break test_3_hello_world.lo:8
+run
+next
+continue

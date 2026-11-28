@@ -1,0 +1,14 @@
+Breakpoint 1 at dbg_numbering.lo:12 (work)
+Breakpoint 2 at dbg_numbering.lo:27 (main)
+Hit breakpoint 1: dbg_numbering.lo:12
+Hit breakpoint 2: dbg_numbering.lo:27
+Hardware watchpoint 3: w.done
+Hit watchpoint 3: w.done at dbg_numbering.lo:14
+Old value = 1
+New value = 2
+#0  work (n=3) at dbg_numbering.lo:14
+#1  main () at dbg_numbering.lo:27
+Stopped: dbg_numbering.lo:28
+a = 2
+b = 6
+Debuggee exited with code 8

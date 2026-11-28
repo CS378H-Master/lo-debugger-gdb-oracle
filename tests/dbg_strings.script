@@ -1,0 +1,10 @@
+break dbg_strings.lo:13
+break dbg_strings.lo:27
+run
+print message
+print name
+print this
+backtrace
+continue
+info locals
+continue

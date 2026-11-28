@@ -1,0 +1,13 @@
+Breakpoint 1 at test_47.lo:40 (contains)
+Hit breakpoint 1: test_47.lo:40
+#0  contains (p=<heap>) at test_47.lo:40
+#1  orig_main () at test_47.lo:25
+#2  main () at test_47.lo:28
+p = Point@<heap> (x = 5, y = 5)
+this = Rectangle@<heap> (upperRight = Point@<heap>, lowerLeft = Point@<heap>)
+this.upperRight = Point@<heap> (x = 10, y = 10)
+Stopped: test_47.lo:41
+Stopped: test_47.lo:42
+inUpper = true
+inLower = true
+Debuggee exited with code 1

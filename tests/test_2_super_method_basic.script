@@ -1,0 +1,7 @@
+break test_2_super_method_basic.lo:23
+run
+step
+backtrace
+print this
+print this.age
+continue

@@ -1,0 +1,15 @@
+Breakpoint 1 at dbg_watch_field.lo:25 (main)
+Hit breakpoint 1: dbg_watch_field.lo:25
+Hardware watchpoint 2: t.total
+Hit watchpoint 2: t.total at dbg_watch_field.lo:12
+Old value = 0
+New value = 1
+#0  add (k=1) at dbg_watch_field.lo:12
+#1  main () at dbg_watch_field.lo:28
+Hit watchpoint 2: t.total at dbg_watch_field.lo:12
+Old value = 1
+New value = 3
+Hit watchpoint 2: t.total at dbg_watch_field.lo:12
+Old value = 3
+New value = 6
+Debuggee exited with code 6

@@ -1,0 +1,6 @@
+break test_6_echo_int.lo:9
+run
+print n
+next
+next
+continue

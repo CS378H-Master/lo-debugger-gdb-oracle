@@ -1,0 +1,29 @@
+// good test case
+// String locals, a String field, concatenation and reverse
+// main method return value: 7
+
+class Greeter(String prefix;) [
+    Greeter(String p) {
+        prefix = p;
+    }
+] {
+    String greet(String name) {
+        String message;
+        message = (prefix + name);
+        return message;
+    }
+}
+
+class Main() {
+    int main() {
+        Greeter g;
+        String hello;
+        String rev;
+        int n;
+        n = 7;
+        g = new Greeter("hi, ");
+        hello = g.greet("bob");
+        rev = (~hello);
+        return n;
+    }
+}

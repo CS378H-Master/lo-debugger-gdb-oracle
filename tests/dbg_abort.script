@@ -1,0 +1,6 @@
+break dbg_abort.lo:24
+run
+print full
+print empty
+print n
+continue

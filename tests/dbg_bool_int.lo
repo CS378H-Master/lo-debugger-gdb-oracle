@@ -1,0 +1,19 @@
+// good test case
+// negative ints and bools; locals listed in declaration order
+// main method return value: 4
+
+class Main() {
+    int main() {
+        int zero;
+        bool big;
+        int neg;
+        bool small;
+        int pos;
+        pos = 7;
+        neg = (~3);
+        zero = 0;
+        big = (pos > neg);
+        small = (neg > pos);
+        return (pos + neg);
+    }
+}

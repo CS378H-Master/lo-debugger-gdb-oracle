@@ -406,8 +406,11 @@ class Oracle:
         except RuntimeError:
             self.emit("No locals.")
             return
+        # gdb keeps a function block's symbols in DIE order, which the compiler emits in
+        # declaration order; the stable sort by line is a safety net that keeps that order
+        # for variables declared on one line.
         syms = [s for s in block if s.is_variable and not s.is_argument]
-        syms.sort(key=lambda s: (s.line, s.name))
+        syms.sort(key=lambda s: s.line)
         if not syms:
             self.emit("No locals.")
             return

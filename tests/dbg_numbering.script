@@ -1,0 +1,13 @@
+break dbg_numbering.lo:12
+break dbg_numbering.lo:27
+run
+continue
+watch w.done
+delete 1
+next
+backtrace
+delete 3
+next
+print a
+print b
+continue

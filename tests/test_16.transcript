@@ -1,0 +1,11 @@
+Breakpoint 1 at test_16.lo:12 (addNumbers)
+Hit breakpoint 1: test_16.lo:12
+Stopped: test_16.lo:13
+Stopped: test_16.lo:14
+Stopped: test_16.lo:15
+Stopped: test_16.lo:13
+sum = 3
+n = 2
+#0  addNumbers (n=2) at test_16.lo:13
+#1  main () at test_16.lo:28
+Debuggee exited with code 6

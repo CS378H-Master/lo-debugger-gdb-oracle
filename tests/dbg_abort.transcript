@@ -1,0 +1,6 @@
+Breakpoint 1 at dbg_abort.lo:24 (main)
+Hit breakpoint 1: dbg_abort.lo:24
+full = Bag@<heap> (items = 2)
+empty = null
+n = 2
+Debuggee exited with code 102

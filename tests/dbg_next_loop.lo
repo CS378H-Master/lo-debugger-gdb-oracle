@@ -1,0 +1,18 @@
+// good test case
+// a while loop stepped with next
+// main method return value: 12
+
+class Main() {
+    int main() {
+        int i;
+        int total;
+        i = 0;
+        total = 0;
+        while ((i < 3)) {
+            total = (total + (i * 2));
+            i = (i + 1);
+        }
+        total = (total + 6);
+        return total;
+    }
+}

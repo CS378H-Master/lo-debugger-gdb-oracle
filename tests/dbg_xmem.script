@@ -1,0 +1,13 @@
+break Pair
+break dbg_xmem.lo:22
+run
+backtrace
+continue
+x/1dw &s
+x/1dw ((char*)p + 16)
+x/1dw ((char*)p + 24)
+print *(int*)((char*)p + 16)
+print p.second
+next
+x/1dw &s
+continue

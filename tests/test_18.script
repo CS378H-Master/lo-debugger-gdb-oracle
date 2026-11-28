@@ -1,0 +1,7 @@
+break test_18.lo:19
+run
+backtrace
+print c
+next
+print c
+continue

@@ -1,0 +1,9 @@
+break dbg_watch_field.lo:25
+run
+watch t.total
+continue
+backtrace
+continue
+continue
+delete 2
+continue

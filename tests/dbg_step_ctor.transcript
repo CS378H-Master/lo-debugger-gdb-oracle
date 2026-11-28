@@ -1,0 +1,12 @@
+Breakpoint 1 at dbg_step_ctor.lo:22 (main)
+Hit breakpoint 1: dbg_step_ctor.lo:22
+Stopped: dbg_step_ctor.lo:7
+Stopped: dbg_step_ctor.lo:8
+Stopped: dbg_step_ctor.lo:23
+b = Box@<heap> (w = 3, h = 3)
+Stopped: dbg_step_ctor.lo:24
+Stopped: dbg_step_ctor.lo:13
+Stopped: dbg_step_ctor.lo:14
+Stopped: dbg_step_ctor.lo:25
+result = 9
+Debuggee exited with code 9

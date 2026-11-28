@@ -1,0 +1,12 @@
+Breakpoint 1 at test_46.lo:24 (calculate)
+Hit breakpoint 1: test_46.lo:24
+this = FiboCalculator@<heap> (a = 10)
+x = FiboCalculator@<heap> (a = 9)
+y = FiboCalculator@<heap> (a = 8)
+Hit breakpoint 1: test_46.lo:24
+Hit breakpoint 1: test_46.lo:24
+#0  calculate () at test_46.lo:24
+#1  calculate () at test_46.lo:24
+#2  calculate () at test_46.lo:24
+#3  main () at test_46.lo:35
+Debuggee exited with code 55

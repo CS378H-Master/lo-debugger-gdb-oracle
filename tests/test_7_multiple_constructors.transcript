@@ -1,0 +1,7 @@
+Breakpoint 1 at test_7_multiple_constructors.lo:17 (Cake)
+Hit breakpoint 1: test_7_multiple_constructors.lo:17
+this = Cake@<heap> (layers = 0, candles = 0)
+Stopped: test_7_multiple_constructors.lo:18
+Stopped: test_7_multiple_constructors.lo:9
+c = Cake@<heap> (layers = 5, candles = 6)
+Debuggee exited with code 11

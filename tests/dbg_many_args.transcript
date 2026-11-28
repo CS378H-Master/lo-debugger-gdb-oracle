@@ -1,0 +1,12 @@
+Breakpoint 1 at dbg_many_args.lo:19 (combine)
+Hit breakpoint 1: dbg_many_args.lo:19
+#0  combine (n=3, flag=true, p=<heap>, s=<heap>) at dbg_many_args.lo:19
+#1  main () at dbg_many_args.lo:32
+n = 3
+flag = true
+p = Point@<heap> (x = 1, y = 2)
+s = "tag"
+Stopped: dbg_many_args.lo:20
+Stopped: dbg_many_args.lo:21
+base = 3
+Debuggee exited with code 6

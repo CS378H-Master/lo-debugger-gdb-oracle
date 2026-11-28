@@ -1,0 +1,30 @@
+// good test case
+// reference fields: a nested object, a null, a String
+// main method return value: 3
+
+class Node(Node next; Node prev; String label; int n;) [
+    Node(String l, int v) {
+        label = l;
+        n = v;
+    }
+] {
+    int link(Node other) {
+        next = other;
+        return 1;
+    }
+    int value() {
+        return n;
+    }
+}
+
+class Main() {
+    int main() {
+        Node a;
+        Node b;
+        int r;
+        a = new Node("a", 3);
+        b = new Node("b", 4);
+        r = a.link(b);
+        return a.value();
+    }
+}

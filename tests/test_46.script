@@ -1,0 +1,10 @@
+break test_46.lo:24
+run
+print this
+print x
+print y
+continue
+continue
+backtrace
+delete 1
+continue

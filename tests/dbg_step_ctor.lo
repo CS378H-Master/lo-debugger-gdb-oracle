@@ -1,0 +1,27 @@
+// good test case
+// stepping into a constructor, into a method, and back out to the caller
+// main method return value: 9
+
+class Box(int w, h;) [
+    Box(int side) {
+        w = side;
+        h = side;
+    }
+] {
+    int area() {
+        int a;
+        a = (w * h);
+        return a;
+    }
+}
+
+class Main() {
+    int main() {
+        Box b;
+        int result;
+        b = new Box(3);
+        result = 0;
+        result = b.area();
+        return result;
+    }
+}

@@ -1,0 +1,14 @@
+Breakpoint 1 at dbg_watch_local.lo:12 (main)
+Hit breakpoint 1: dbg_watch_local.lo:12
+Hardware watchpoint 2: acc
+Hardware watchpoint 3: done
+Hit watchpoint 2: acc at dbg_watch_local.lo:15
+Old value = 0
+New value = 3
+Hit watchpoint 2: acc at dbg_watch_local.lo:15
+Old value = 3
+New value = 6
+Hit watchpoint 3: done at dbg_watch_local.lo:18
+Old value = false
+New value = true
+Debuggee exited with code 9

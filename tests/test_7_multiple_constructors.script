@@ -1,0 +1,7 @@
+break test_7_multiple_constructors.lo:17
+run
+print this
+next
+next
+print c
+continue

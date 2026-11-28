@@ -1,0 +1,30 @@
+// good test case
+// shared numbering of breakpoints and watchpoints, and a watchpoint hit during next
+// main method return value: 8
+
+class Worker(int done;) [
+    Worker() {
+        done = 0;
+    }
+] {
+    int work(int n) {
+        int r;
+        r = (n * 2);
+        done = (done + 1);
+        return r;
+    }
+}
+
+class Main() {
+    int main() {
+        Worker w;
+        int a;
+        int b;
+        w = new Worker();
+        a = 0;
+        b = 0;
+        a = w.work(1);
+        b = w.work(3);
+        return (a + b);
+    }
+}

@@ -1,0 +1,12 @@
+Breakpoint 1 at test_38.lo:22 (Square)
+Hit breakpoint 1: test_38.lo:22
+Stopped: test_38.lo:23
+Stopped: test_38.lo:24
+x = Integer@<heap> (val = 6)
+square = 36
+square = 36
+x = Integer@<heap> (val = 6)
+this = Integer@<heap> (val = 6)
+#0  Square () at test_38.lo:24
+#1  main () at test_38.lo:10
+Debuggee exited with code 36
