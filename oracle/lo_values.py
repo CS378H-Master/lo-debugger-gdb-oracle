@@ -30,6 +30,9 @@ MAX_STRING_BYTES = 65536
 
 
 def _read(addr, n):
+    if n <= 0:
+        # read_memory rejects a zero count on newer gdb; an empty String has nothing to read.
+        return b""
     return gdb.selected_inferior().read_memory(addr, n).tobytes()
 
 
