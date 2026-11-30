@@ -9,14 +9,54 @@ Teams can use it to record goldens for the triples they author, and to see what 
 like on their own `-g` binaries. It is not a model debugger: it is gdb plus a few hundred lines of
 Python that choose where to stop and how to print.
 
-## Requirements
+## Getting the environment
 
-- `gdb` with Python support. The goldens were recorded with **gdb 12.1** (Ubuntu 22.04's
-  `gdb 12.1-0ubuntu1~22.04`), which is what the grading image ships. Other versions should behave
-  the same because the tool does not rely on gdb's prologue analysis or stepping logic, but only
-  the pinned version is checked.
-- A no-PIE x86-64 LO binary built with debug information: `loc -g --emit-asm`, assembled with
-  `as --64 --gdwarf-5`, linked with `cc -no-pie … liblo_runtime.a -lpthread -ldl -lm`.
+The tool needs `gdb` with Python, plus `as`, `cc` and `llvm-dwarfdump` to turn `loc -g --emit-asm`
+output into a debuggable binary. The goldens were recorded with **gdb 12.1** (Ubuntu 22.04's
+`gdb 12.1-0ubuntu1~22.04`), which is what the grading image ships. Pick one of:
+
+**Ubuntu 22.04** (the grading image's distribution; also fine in WSL):
+
+```sh
+sudo apt-get install gdb binutils gcc llvm make
+```
+
+**Nix** (any x86-64 Linux with Nix and flakes; pins the same toolchain generation as the image:
+gdb 12.1, gcc 11, binutils 2.38, llvm 14):
+
+```sh
+nix develop                                   # a shell with gdb, as, cc, llvm-dwarfdump, make
+nix run . -- --batch <script> <binary>        # just the tool, with its gdb
+nix run github:CS378H-Master/lo-debugger-gdb-oracle -- --batch <script> <binary>   # without cloning
+```
+
+The shell's `cc` links against debug-stripped copies of glibc's start files (`crt1.o`, `crti.o`,
+`crtn.o`), as Ubuntu's are. nixpkgs' glibc keeps DWARF in them, which would otherwise put your
+compile unit after glibc's in `.debug_info`, `.debug_abbrev` and `.debug_line`, and an emitter that
+writes offset 0 for `DW_AT_stmt_list` or the abbreviation table would then break only under Nix.
+
+**Docker or podman** (Ubuntu 22.04 with the tool on `PATH`; `/work` is the working directory):
+
+```sh
+docker build -t lo-debugger-oracle .
+docker run --rm -v "$PWD":/work lo-debugger-oracle lo-debugger-oracle --batch mytest.script mytest.g.bin
+docker run --rm -it -v "$PWD":/work lo-debugger-oracle        # a shell with as, cc, gdb, llvm-dwarfdump
+```
+
+If gdb inside the container reports `ptrace: Operation not permitted`, add `--cap-add=SYS_PTRACE`
+to `docker run`. gdb's warning about address-space randomization is expected there and filtered.
+
+In every case the binary is a no-PIE x86-64 LO program built with debug information:
+
+```sh
+loc -g --emit-asm prog.g.s prog.lo
+as --64 --gdwarf-5 -o prog.g.o prog.g.s
+cc -no-pie -o prog.g.bin prog.g.o liblo_runtime.a -lpthread -ldl -lm
+llvm-dwarfdump --verify prog.g.bin            # what the autograder's debug-build row checks
+```
+
+Other gdb versions should behave the same, because the tool does not rely on gdb's prologue
+analysis or stepping logic, but only the pinned version is checked.
 
 ## Usage
 
@@ -111,6 +151,9 @@ bin/lo-debugger-oracle   shell entry point
 oracle/lo_oracle.py      the commands, stepping rules and transcript rendering (runs inside gdb)
 oracle/lo_values.py      LO value rendering from the object header, class descriptor and DWARF
 tests/                   the published triples; `make check` re-records each and diffs
+flake.nix, flake.lock    the Nix environment and package (see above)
+Dockerfile               the Ubuntu 22.04 environment as a container image
 ```
 
-`make check` needs the reference binaries for the triples; see `tests/README.md`.
+`make check` needs the reference binaries for the triples; see `tests/README.md`. It passes in
+the Nix shell and in the container image.

@@ -1,0 +1,9 @@
+.git
+tests
+*.g.bin
+*.g.o
+*.g.s
+*.out
+*.err
+__pycache__
+result

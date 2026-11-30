@@ -13,5 +13,6 @@ as --64 --gdwarf-5 -o name.g.o name.g.s
 cc -no-pie -o name.g.bin name.g.o liblo_runtime.a -lpthread -ldl -lm
 ```
 
-Binaries and intermediate files are git-ignored. Run the check inside the course grading image
-(Ubuntu 22.04, gdb 12.1) so that the gdb version matches the one the goldens were recorded with.
+Binaries and intermediate files are git-ignored. Run the check with gdb 12.1, the version the
+goldens were recorded with: the repository's `nix develop` shell and its `Dockerfile` both provide
+it (see the top-level README), as does the course grading image.
