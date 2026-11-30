@@ -438,7 +438,11 @@ class Oracle:
         rest = arg.strip()
         if not rest.startswith("var "):
             raise OracleError("set: only `set var <lvalue> = <value>` is supported")
-        gdb.execute("set var " + rest[4:].strip(), to_string=True)
+        assignment = rest[4:].strip()
+        # LO's bool literals: gdb's C parser knows neither, and the DWARF type is boolean.
+        assignment = re.sub(r"=\s*true\s*$", "= 1", assignment)
+        assignment = re.sub(r"=\s*false\s*$", "= 0", assignment)
+        gdb.execute("set var " + assignment, to_string=True)
         for p in self.points.values():
             if p["kind"] == "watch":
                 try:

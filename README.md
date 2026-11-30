@@ -56,7 +56,7 @@ Exactly the handout's table. Nothing else is accepted.
 | `info locals` | `NAME = V` per local, or `No locals.` |
 | `print <expr>` | `EXPR = V` |
 | `x/1dw <expr>` | `EXPR = V` |
-| `set var <lvalue> = <value>` | nothing |
+| `set var <lvalue> = <value>` | nothing (`<value>` may be an LO literal: an integer, `true` or `false`) |
 | `watch <expr>` | `Hardware watchpoint N: EXPR` |
 | a breakpoint hit | `Hit breakpoint N: FILE:L` |
 | a watchpoint hit | `Hit watchpoint N: EXPR at FILE:L`, `Old value = V`, `New value = V` |
